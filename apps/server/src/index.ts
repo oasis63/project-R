@@ -5,7 +5,7 @@ import { requestLogger, withAuth } from "./middleware";
 import apiRoutes from "./routes";
 
 const app = express();
-const PORT = 8002;
+const PORT = process.env.PORT ?? 8001;
 
 // Middleware to log incoming requests
 app.use(requestLogger);

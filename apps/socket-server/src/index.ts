@@ -10,7 +10,7 @@ async function init() {
   socketService.io.attach(httpServer);
 
   httpServer.listen(PORT, () => {
-    console.log(`HTTP Server started at port: ${PORT}`);
+    console.log(`HTTP Server2 started at port: ${PORT}`);
   });
 
   socketService.initListeners();
