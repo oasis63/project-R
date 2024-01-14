@@ -1,3 +1,4 @@
+import { userLogoutApi } from "@/api/siteApis";
 import { useDatingStore } from "@/store";
 import { removeUserLocalStorageData } from "@/utils/authUtils";
 import { Button } from "@mui/material";
@@ -11,7 +12,7 @@ const Logout = () => {
 
   const handleLogout = async () => {
     removeUserLocalStorageData();
-    const response = await fetch("/api/logout");
+    const response = await userLogoutApi();
     if (response?.status == 200) {
       setLoggedInUser(null);
       setIsLoggedIn(false);

@@ -1,13 +1,23 @@
 import { Request, Response } from "express";
+import { getAllMockUsers } from "../mock/sharedMockUsers";
+
+// mock shared data
+const sharedMockUsers = getAllMockUsers();
+
+async function mockUsers() {
+  return new Promise((resolve) => resolve(sharedMockUsers));
+}
 
 class UserController {
-  static getAllUsers(req: Request, res: Response) {
-    // Your logic to fetch all users
-    const users = [
-      { id: 1, name: "John" },
-      { id: 2, name: "Jane" },
-    ];
-    res.json(users);
+  static async getAllUsers(req: Request, res: Response) {
+    try {
+      const users = await mockUsers();
+      return res.status(200).json({ success: true, data: users });
+    } catch (error) {
+      res.statusCode = 500;
+      console.error("Error:", error);
+      res.json({ error: "Internal Server Error" });
+    }
   }
 
   static createUser(req: Request, res: Response) {
