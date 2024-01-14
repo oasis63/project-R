@@ -12,7 +12,7 @@ export const getAllDBUSers = async () => {
 };
 
 export const userLoginApi = async (loginData: ILoginUser) => {
-  return await fetch("/api/login", {
+  return await fetch(`${BACKEND_URL}/api/auth/login`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -22,7 +22,7 @@ export const userLoginApi = async (loginData: ILoginUser) => {
 };
 
 export const userLogoutApi = async () => {
-  return await fetch("/api/logout");
+  return await fetch(`${BACKEND_URL}/api/auth/logout`);
 };
 
 // get user data by email id
