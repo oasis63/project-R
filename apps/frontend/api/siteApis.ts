@@ -1,12 +1,38 @@
 import { IncomingMessage } from "http";
 import { customFetch } from "@/utils/customFetch";
 import { User } from "@/utils/models";
+import { BACKEND_URL } from "@/utils/constants";
+import { ILoginUser } from "@/components/Login/typings";
 
 export const getAllDBUSers = async () => {
   const response = await customFetch({
-    url: "/api/mockUsersApi",
+    url: `${BACKEND_URL}/api/users`,
   });
   return response?.data || [];
+};
+
+export const userRegisterApi = async (userData: User) => {
+  return await fetch(`${BACKEND_URL}/api/auth/register`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(userData),
+  });
+};
+
+export const userLoginApi = async (loginData: ILoginUser) => {
+  return await fetch(`${BACKEND_URL}/api/auth/login`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(loginData),
+  });
+};
+
+export const userLogoutApi = async () => {
+  return await fetch(`${BACKEND_URL}/api/auth/logout`);
 };
 
 // get user data by email id

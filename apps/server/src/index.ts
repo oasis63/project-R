@@ -4,8 +4,13 @@ import bodyParser from "body-parser";
 import { requestLogger, withAuth } from "./middleware";
 import apiRoutes from "./routes";
 
+const cors = require("cors");
+
 const app = express();
 const PORT = process.env.PORT ?? 8001;
+
+// Enable CORS for all routes
+app.use(cors());
 
 // Middleware to log incoming requests
 app.use(requestLogger);

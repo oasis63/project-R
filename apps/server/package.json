@@ -6,16 +6,23 @@
   "scripts": {
     "start": "node dist/index",
     "build": "tsc -p .",
-    "dev": "tsc-watch --onSuccess \"node dist/index.js\""
+    "dev": "tsc-watch --onSuccess \"node dist/index.js\"",
+    "start1": "ts-node src/index.ts",
+    "build1": "tsc",
+    "dev1": "nodemon --exec ts-node src/index.ts"
   },
   "author": "rrb",
   "license": "ISC",
   "devDependencies": {
+    "nodemon": "^3.0.2",
     "tsc-watch": "^6.0.4"
   },
   "dependencies": {
     "@types/express": "^4.17.21",
     "@types/node": "^20.11.0",
+    "@types/bcrypt": "^5.0.2",
+    "bcrypt": "^5.1.1",
+    "cors": "^2.8.5",
     "express": "^4.18.2",
     "ts-node": "^10.9.2",
     "typescript": "^5.3.3"

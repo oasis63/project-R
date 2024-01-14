@@ -21,18 +21,15 @@ import {
   TOKEN_KEY,
   USER_DATA_KEY,
 } from "@/utils/constants";
-
-interface FormValues extends FieldValues {
-  email: string;
-  password: string;
-}
+import { userLoginApi } from "@/api/siteApis";
+import { ILoginUser } from "./typings";
 
 const Login = (props?: any) => {
   const {
     handleSubmit,
     register,
     formState: { errors },
-  } = useForm<FormValues>();
+  } = useForm<ILoginUser>();
   const router = useRouter();
 
   const { isLoggedIn, setIsLoggedIn, setLoggedInUser, setAlertProps } =
@@ -53,15 +50,9 @@ const Login = (props?: any) => {
   //   }
   // }, []);
 
-  const onSubmit: SubmitHandler<FormValues> = async (data) => {
+  const onSubmit: SubmitHandler<ILoginUser> = async (data) => {
     try {
-      const response = await fetch("/api/login", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-      });
+      const response = await userLoginApi(data);
       const resData = await response.json();
 
       if (response?.status === 200 && resData?.token) {
