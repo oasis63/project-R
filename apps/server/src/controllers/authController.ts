@@ -1,8 +1,13 @@
 import { Request, Response, NextFunction } from "express";
 // import passport from "passport";
 // import { clearTokenCookie, generateJWT } from "../middleware";
-import { getMockUserByEmail } from "../mock/sharedMockUsers";
-import { verifyPassword } from "../utils/security/bcryptUtils";
+import {
+  addMockUser,
+  checkUserPresence,
+  getAllMockUsers,
+  getMockUserByEmail,
+} from "../mock/sharedMockUsers";
+import { hashPassword, verifyPassword } from "../utils/security/bcryptUtils";
 import { clearTokenCookie, generateJWT, setTokenCookie } from "../middleware";
 import { excludeProperties } from "../utils/helper";
 
@@ -66,13 +71,67 @@ class AuthController {
   static logout(req: Request, res: Response) {
     clearTokenCookie(res);
     res.status(200).json({ message: "Logout successful" });
-    // req.logout();
-    // res.json({ success: true, message: "Logout successful" });
   }
 
-  //   static checkAuth(req: Request, res: Response) {
-  //     res.json({ isAuthenticated: req.isAuthenticated(), user: req.user });
-  //   }
+  static async register(req: Request, res: Response) {
+    if (!req.body) {
+      res.statusCode = 404;
+      res.json({ error: "Error. No data in request body" });
+      return;
+    }
+
+    try {
+      if (req && req.method === "POST") {
+        const reqbody = req.body;
+
+        const {
+          username,
+          email,
+          password,
+          name,
+          age,
+          gender,
+          matchingPreference,
+        } = reqbody;
+
+        //   faking api call
+        const userData = checkUserPresence(email, username);
+        if (userData) {
+          res.status(400).json({
+            error: userData.message,
+          });
+          return;
+        }
+
+        const hashedPassword = await hashPassword(password);
+
+        const newUserData = {
+          id: Date.now().toString(),
+          username: username,
+          name: name,
+          email: email,
+          password: hashedPassword,
+          age: age,
+          gender: gender,
+          matchingPreference: matchingPreference,
+        };
+
+        //   faking backend db
+        await addMockUser(newUserData);
+
+        const sharedMockUsers = getAllMockUsers();
+
+        res.status(200);
+        res.json(sharedMockUsers);
+      } else {
+        res.status(405).json({ error: "Method Not Allowed" });
+      }
+    } catch (error) {
+      res.statusCode = 500;
+      console.error("Error:", error);
+      res.json({ error: "Internal Server Error" });
+    }
+  }
 }
 
 export default AuthController;

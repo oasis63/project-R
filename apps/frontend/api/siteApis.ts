@@ -11,6 +11,16 @@ export const getAllDBUSers = async () => {
   return response?.data || [];
 };
 
+export const userRegisterApi = async (userData: User) => {
+  return await fetch(`${BACKEND_URL}/api/auth/register`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(userData),
+  });
+};
+
 export const userLoginApi = async (loginData: ILoginUser) => {
   return await fetch(`${BACKEND_URL}/api/auth/login`, {
     method: "POST",

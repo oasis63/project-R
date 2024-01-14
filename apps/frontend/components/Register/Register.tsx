@@ -21,6 +21,7 @@ import IconButton from "@mui/material/IconButton";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
 import { removeUserLocalStorageData } from "@/utils/authUtils";
+import { userRegisterApi } from "@/api/siteApis";
 // import { User, signUp } from "../types";
 
 interface FormValues extends FieldValues {
@@ -33,14 +34,21 @@ interface FormValues extends FieldValues {
 }
 
 const Register = () => {
-  const { setAlertProps, setLoggedInUser, setIsLoggedIn } = useDatingStore();
+  const { isLoggedIn, setAlertProps, setLoggedInUser, setIsLoggedIn } =
+    useDatingStore();
+
+  const router = useRouter();
+
+  if (isLoggedIn) {
+    router.push("/");
+  }
+
   const {
     handleSubmit,
     control,
     register,
     formState: { errors },
   } = useForm<User>({ mode: "onChange" });
-  const router = useRouter();
 
   const [showPassword, setShowPassword] = useState(false);
   const handleTogglePasswordVisibility = () => {
@@ -63,22 +71,9 @@ const Register = () => {
         },
         // Include other fields as needed
       };
-      console.log("newUser : ", newUser);
-      //   await signUp(user);
-      //   router.push("/signin");
 
-      const response = await fetch("/api/register", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(newUser),
-      });
-
-      console.log("response : ", response);
+      const response = await userRegisterApi(newUser);
       const resData = await response.json();
-
-      console.log("resData : ", resData);
 
       removeUserLocalStorageData();
       setLoggedInUser(null);
