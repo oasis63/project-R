@@ -2,7 +2,7 @@ import { TOKEN_KEY } from "./constants";
 
 interface IFetchProps {
   url: string;
-  methodType?: string;
+  method?: string;
   headers?: Record<string, string>;
   body?: any;
 }
@@ -12,7 +12,7 @@ export const customFetch = async (props: IFetchProps, token?: string) => {
 
   try {
     const response = await fetch(props.url, {
-      method: props.methodType || "GET",
+      method: props.method || "GET",
       headers: {
         "Content-Type": "application/json",
         Authorization: storedToken ? `Bearer ${storedToken}` : "",
